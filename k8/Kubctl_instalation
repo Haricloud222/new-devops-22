@@ -1,0 +1,60 @@
+Complete kubectl installation on Amazon Linux EC2
+
+1. Check architecture
+
+Shell
+uname -m
+
+If you see:
+
+Plain Text
+x86_64
+
+use AMD64, not ARM64.
+
+2. Download kubectl
+
+The link you successfully used:
+
+Download kubectl Linux AMD64
+
+Command:
+
+Shell
+curl -O https://s3.us-west-2.amazonaws.com/amazon-eks/1.36.2/2026-07-05/bin/linux/amd64/kubectl
+
+3. Give execute permission
+
+Shell
+chmod +x ./kubectl
+
+4. Install it
+
+Shell
+cp ./kubectl /usr/local/bin/kubectl
+
+5. Clear the old command cache
+
+Shell
+hash -r
+
+6. Check location
+
+Shell
+which kubectl
+
+Expected:
+
+Plain Text
+/usr/local/bin/kubectl
+
+7. Verify installation
+
+Shell
+kubectl version --client
+Important rule ⭐
+Plain Text
+uname -m
+↓
+x86_64 → linux/amd64
+aarch64 → linux/arm64
