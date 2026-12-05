@@ -25,6 +25,13 @@
 # to run jenkins container always even when the servers restarts
 
 - docker run -p 8080:8080 -p 50000:50000 jenkins/jenkins:lts --restart unless-stopped
+- docker run -d \
+  --name jenkins \
+  --restart unless-stopped \
+  -p 8080:8080 \
+  -p 50000:50000 \
+  -v jenkins_home:/var/jenkins_home \
+  jenkins/jenkins:lts
 
 
 # How to check the docker all running containers
